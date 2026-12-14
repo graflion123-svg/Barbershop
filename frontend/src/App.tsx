@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { SettingsProvider } from './context/SettingsContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CustomerAuthModal } from './components/CustomerAuthModal';
@@ -43,9 +44,10 @@ const PublicLayout: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <SettingsProvider>
-        <BrowserRouter>
+    <LanguageProvider>
+      <AuthProvider>
+        <SettingsProvider>
+          <BrowserRouter>
           <Routes>
           {/* Public Customer Routes */}
           <Route element={<PublicLayout />}>
@@ -78,6 +80,7 @@ export const App: React.FC = () => {
       </BrowserRouter>
     </SettingsProvider>
   </AuthProvider>
+  </LanguageProvider>
   );
 };
 

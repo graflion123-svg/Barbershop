@@ -121,7 +121,7 @@ export const CustomerAuthModal: React.FC = () => {
                   <input
                     type="tel"
                     required
-                    placeholder="+998 90 123 45 67"
+                    placeholder="+998 77 205 99 99"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-[#0b0d10] border border-gray-700 focus:border-gold-500 text-white pl-11 pr-4 py-3 rounded-xl focus:outline-none focus:ring-1 focus:ring-gold-500 transition-colors text-sm"

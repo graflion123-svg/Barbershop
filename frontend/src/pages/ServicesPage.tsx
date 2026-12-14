@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom';
 import { Scissors, Clock, Sparkles, ArrowRight } from 'lucide-react';
 import { api } from '../api/client';
 import { Service } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 export const ServicesPage: React.FC = () => {
+  const { t } = useLanguage();
   const [services, setServices] = useState<Service[]>([]);
-  const [category, setCategory] = useState<string>('Barchasi');
+  const [category, setCategory] = useState<string>('ALL');
   const [loading, setLoading] = useState(true);
 
-  const fallbackImg = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80';
+  const fallbackImg = '/images/craft/craft-9.jpg';
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     e.currentTarget.src = fallbackImg;
   };
@@ -25,9 +27,9 @@ export const ServicesPage: React.FC = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const categories = ['Barchasi', ...Array.from(new Set(services.map(s => s.category)))];
+  const categories = ['ALL', ...Array.from(new Set(services.map(s => s.category)))];
 
-  const filtered = category === 'Barchasi'
+  const filtered = category === 'ALL'
     ? services
     : services.filter(s => s.category === category);
 
@@ -37,14 +39,14 @@ export const ServicesPage: React.FC = () => {
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gold-500/10 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Premium Xizmatlarimiz</span>
+            <span>{t.services.tag}</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            XIZMATLAR VA SOCH TURMAKLARI
+            {t.services.title}
           </h1>
           <div className="w-16 h-0.5 bg-gold-500 mx-auto mt-3 mb-4" />
           <p className="text-sm text-gray-400">
-            Har bir xizmat uchun individual steril asboblar to'plami va sifatli kosmetika ishlatiladi.
+            {t.services.pageSubtitle}
           </p>
         </div>
 
@@ -60,7 +62,7 @@ export const ServicesPage: React.FC = () => {
                   : 'bg-[#12141a] text-gray-400 hover:text-white border border-gray-800 hover:border-gray-700'
               }`}
             >
-              {cat}
+              {cat === 'ALL' ? t.services.allCategory : cat}
             </button>
           ))}
         </div>
@@ -102,7 +104,7 @@ export const ServicesPage: React.FC = () => {
 
                   <div className="pt-4 border-t border-white/5 flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] text-gray-500 uppercase block font-medium">Narxi</span>
+                      <span className="text-[11px] text-gray-500 uppercase block font-medium">{t.services.priceLabel}</span>
                       <span className="text-xl font-bold text-gold-400">
                         {service.price.toLocaleString()} <span className="text-xs text-gray-400 font-normal">UZS</span>
                       </span>
@@ -112,7 +114,7 @@ export const ServicesPage: React.FC = () => {
                       to={`/book?serviceId=${service.id}`}
                       className="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-black hover:bg-gold-400 transition-colors flex items-center gap-1.5 shadow-md shadow-gold-500/20"
                     >
-                      <span>Bron qilish</span>
+                      <span>{t.services.bookBtn}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

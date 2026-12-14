@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding Barbershop database...');
+  console.log('Seeding Craft Barbershop database...');
 
   // 1. Seed Admin (dino911 / dino911dad)
   const newPasswordHash = await bcrypt.hash('dino911dad', 10);
@@ -13,8 +13,8 @@ async function main() {
       OR: [
         { email: 'dino911' },
         { email: 'dino911@barber.uz' },
-        { email: 'admin@barber.uz' }
-      ]
+        { email: 'admin@barber.uz' },
+      ],
     },
   });
 
@@ -26,7 +26,7 @@ async function main() {
         passwordHash: newPasswordHash,
       },
     });
-    console.log('Admin login updated to dino911 (Password: dino911dad)');
+    console.log('Admin login verified: dino911');
   } else {
     await prisma.admin.create({
       data: {
@@ -35,59 +35,84 @@ async function main() {
         role: 'ADMIN',
       },
     });
-    console.log('Admin created: dino911 (Password: dino911dad)');
+    console.log('Admin created: dino911');
   }
 
-  // 2. Seed Shop Settings
+  // 2. Seed / Update Official Craft Barbershop Settings
+  const craftSettingsData = {
+    shopName: 'Craft Barbershop',
+    logo: '/images/craft/craft-logo.jpg',
+    address: "Toshkent shahar, Shayxontohur tumani, Bunyodkor shoh ko'chasi, 8G",
+    phone: '+998 77 205 99 99',
+    yandexMapsUrl: 'https://yandex.uz/maps/org/craft/155360212237/',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Craft+Barbershop+Bunyodkor+8G+Tashkent',
+    openingHours: 'Har kuni: 09:00 - 22:00',
+    instagramUrl: 'https://www.instagram.com/craft_barbershop/',
+    telegramUrl: '',
+    description:
+      "Sizning imidjingiz — bizning san'atimiz. Bunyodkor shoh ko'chasi 8G manzilida joylashgan zamonaviy erkaklar barbershopi.",
+  };
+
   const existingSettings = await prisma.shopSettings.findFirst();
   if (!existingSettings) {
     await prisma.shopSettings.create({
       data: {
         id: 'default',
-        shopName: 'THE NOBLE BLADE',
-        logo: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=200&auto=format&fit=crop&q=80',
-        address: "Toshkent shahar, Mirobod tumani, Amir Temur shoh ko'chasi, 42-uy",
-        phone: '+998 90 123 45 67',
-        yandexMapsUrl: 'https://yandex.com/maps/10335/tashkent/?ll=69.279737%2C41.311158&z=16',
-        googleMapsUrl: 'https://maps.google.com/?q=41.311158,69.279737',
-        openingHours: 'Dushanba - Shanba: 09:00 - 21:00, Yakshanba: 10:00 - 19:00',
-        instagramUrl: 'https://instagram.com/nobleblade_tashkent',
-        telegramUrl: 'https://t.me/nobleblade_uz',
-        description: "Toshkent markazidagi premium erkaklar barbershopi. An'anaviy ustara bilan soqol olish, zamonaviy soch turmaklari va shohona muhit.",
+        ...craftSettingsData,
       },
     });
-    console.log('Shop settings created.');
+    console.log('Craft Barbershop settings created.');
+  } else {
+    await prisma.shopSettings.update({
+      where: { id: existingSettings.id },
+      data: craftSettingsData,
+    });
+    console.log('Craft Barbershop settings updated.');
   }
 
-  // 3. Seed Barbers
+  // 3. Deactivate old unrelated sample barbers
+  await prisma.barber.updateMany({
+    where: {
+      fullName: {
+        in: ['Sardor Alimov', 'Jasur Toshmatov', 'Azizbek Karimov', 'Farrux Normatov'],
+      },
+    },
+    data: { isActive: false },
+  });
+
+  // Seed verified Craft Barbershop barbers (only verified names from public reviews/mentions; no invented experience/portraits)
   const barbersData = [
     {
-      fullName: 'Sardor Alimov',
-      phone: '+998 90 111 22 33',
-      image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80',
-      experience: '8 yil tajriba',
-      description: 'Bosh barber va brend asoschisi. Klassik fade va aniq chiziqlar bo\'yicha xalqaro sertifikatlar sohibi.',
+      fullName: 'Javlon',
+      phone: '+998 77 205 99 99',
+      image: '/images/craft/barber-placeholder.svg',
+      experience: 'Craft Barbershop Ustasi',
+      description:
+        "Yandex Maps sharhlarida mijozlar tomonidan alohida e'tirof etilgan Craft Barbershop ustasi. Batafsil ma'lumotlar admin panel orqali tahrirlanishi mumkin.",
     },
     {
-      fullName: 'Jasur Toshmatov',
-      phone: '+998 93 444 55 66',
-      image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&auto=format&fit=crop&q=80',
-      experience: '6 yil tajriba',
-      description: 'Master barber. Royal issiq sochiqli soqol olish va soqol shakllantirish bo\'yicha yetakchi mutaxassis.',
+      fullName: 'Kozim',
+      phone: '+998 77 205 99 99',
+      image: '/images/craft/barber-placeholder.svg',
+      experience: 'Craft Barbershop Stilisti',
+      description:
+        "Mijozlar tomonidan professional stilist sifatida tavsiya etilgan Craft Barbershop ustasi. Batafsil ma'lumotlar admin panel orqali tahrirlanishi mumkin.",
     },
     {
-      fullName: 'Azizbek Karimov',
-      phone: '+998 97 777 88 99',
-      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80',
-      experience: '5 yil tajriba',
-      description: 'Zamonaviy trenddagi uslublar, teksturali soch turmaklari va yoshlar modasi bo\'yicha tajribali usta.',
+      fullName: 'Begzod',
+      phone: '+998 77 205 99 99',
+      image: '/images/craft/barber-placeholder.svg',
+      experience: 'Craft Barbershop Ustasi',
+      description:
+        "Craft Barbershop jamoasining Yandex Maps sharhlarida tilga olingan ustasi. Batafsil ma'lumotlar admin panel orqali tahrirlanishi mumkin.",
     },
     {
-      fullName: 'Farrux Normatov',
-      phone: '+998 99 000 11 22',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80',
-      experience: '7 yil tajriba',
-      description: 'Barber-stilist. Erkaklar soch bo\'yash, kulrang soch kamuflyaji va SPA parvarish ustasi.',
+      fullName: 'Bexruz',
+      phone: '+998 77 205 99 99',
+      image: '/images/craft/barber-placeholder.svg',
+      experience: 'Craft Barbershop Ustasi',
+      description:
+        "Craft Barbershop jamoasining Yandex Maps sharhlarida tilga olingan ustasi. Batafsil ma'lumotlar admin panel orqali tahrirlanishi mumkin.",
     },
   ];
 
@@ -108,22 +133,21 @@ async function main() {
         },
       });
 
-      // Weekly schedule
+      // Weekly schedule: 09:00 - 22:00 daily (provisional schedule)
       for (let day = 0; day <= 6; day++) {
-        const isSunday = day === 0;
         await prisma.barberSchedule.create({
           data: {
             barberId: barber.id,
             dayOfWeek: day,
-            startTime: isSunday ? '10:00' : '09:00',
-            endTime: isSunday ? '19:00' : '21:00',
+            startTime: '09:00',
+            endTime: '22:00',
             breakStart: '13:00',
             breakEnd: '14:00',
-            isWorking: !isSunday || barber.fullName === 'Azizbek Karimov', // Azizbek works on Sunday
+            isWorking: true,
           },
         });
       }
-      console.log(`Barber added: ${barber.fullName}`);
+      console.log(`Craft barber added: ${barber.fullName}`);
     } else {
       await prisma.barber.update({
         where: { id: barber.id },
@@ -132,77 +156,65 @@ async function main() {
           image: b.image,
           experience: b.experience,
           description: b.description,
+          isActive: true,
         },
       });
-      console.log(`Barber updated: ${barber.fullName}`);
+      console.log(`Craft barber updated: ${barber.fullName}`);
     }
   }
 
-  // 4. Seed Services
+  // 4. Deactivate old unrelated sample services
+  await prisma.service.updateMany({
+    where: {
+      name: {
+        in: [
+          'Klassik Soch Turmagi',
+          'Soqol Trim va Dizayn',
+          'Qirollik Soqol Olishi (Royal Shave)',
+          'Premium Kompleks (Soch + Soqol)',
+          'VIP Noble Blade Royal Paket',
+          'Bolalar Soch Turmagi (Junior Cut)',
+          'Soch Kulrangini Kamuflyaj Qilish',
+          'Qora Niqob & Yuz SPA Tozalash',
+        ],
+      },
+    },
+    data: { isActive: false },
+  });
+
+  // Seed verified Craft Barbershop services from Yandex Maps
   const servicesData = [
     {
-      name: 'Klassik Soch Turmagi',
-      description: 'Mijoz bosh suyagi shakliga moslashtirilgan soch turmagi, yuvish, stiling va parvarish.',
-      image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&auto=format&fit=crop&q=80',
-      price: 120000,
+      name: 'Erkaklar soch turmagi',
+      description: 'Kattalar uchun soch turmagi: klassik, fade va zamonaviy turmaklar.',
+      image: '/images/craft/craft-9.jpg',
+      price: 200000,
       duration: 45,
       category: 'Soch',
     },
     {
-      name: 'Soqol Trim va Dizayn',
-      description: 'Soqol chiziqlarini ustara bilan tekislash, hajm berish, oziqlantiruvchi moy va balzam.',
-      image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=80',
-      price: 80000,
+      name: 'Bolalar soch turmagi (12 yoshgacha)',
+      description: '12 yoshgacha bo‘lgan bolalar uchun ehtiyotkor va zamonaviy soch turmagi.',
+      image: '/images/craft/craft-2.jpg',
+      price: 100000,
       duration: 45,
-      category: 'Soqol',
+      category: 'Soch',
     },
     {
-      name: 'Qirollik Soqol Olishi (Royal Shave)',
-      description: 'An\'anaviy xavfsiz ustara, issiq efir moyli sochiq kompressi, muzdek sochiq va yuz kremi.',
-      image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80',
-      price: 110000,
-      duration: 45,
-      category: 'Soqol',
-    },
-    {
-      name: 'Premium Kompleks (Soch + Soqol)',
-      description: 'Eng mashhur kombinatsiya: To\'liq soch turmagi, soqol dizayni, yuvish va bosh massaji.',
-      image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&auto=format&fit=crop&q=80',
-      price: 180000,
+      name: "Ota va o'g'il soch turmagi",
+      description: "Ota va o'g'il uchun birgalikda professional soch turmagi xizmati.",
+      image: '/images/craft/craft-1.jpg',
+      price: 300000,
       duration: 45,
       category: 'Kompleks',
     },
     {
-      name: 'VIP Noble Blade Royal Paket',
-      description: 'Soch turmagi, soqol olish, yuzni qora niqob bilan tozalash, yuz va bosh SPA massaji.',
-      image: 'https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&auto=format&fit=crop&q=80',
-      price: 250000,
+      name: 'Soqol olish va shakllantirish',
+      description: 'Soqolni olish, chiziqlarni tekislash va shaklga keltirish.',
+      image: '/images/craft/craft-5.jpg',
+      price: 100000,
       duration: 45,
-      category: 'VIP',
-    },
-    {
-      name: 'Bolalar Soch Turmagi (Junior Cut)',
-      description: '3 yoshdan 12 yoshgacha bo\'lgan bolajonlar uchun sabr bilan va zamonaviy uslubda soch kesish.',
-      image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&auto=format&fit=crop&q=80',
-      price: 90000,
-      duration: 45,
-      category: 'Soch',
-    },
-    {
-      name: 'Soch Kulrangini Kamuflyaj Qilish',
-      description: 'Oqarib qolgan sochlarni tabiiy erkaklar bo\'yog\'i bilan nozik va bilinmas tarzda yopish.',
-      image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&auto=format&fit=crop&q=80',
-      price: 130000,
-      duration: 45,
-      category: 'SPA & Rang',
-    },
-    {
-      name: 'Qora Niqob & Yuz SPA Tozalash',
-      description: 'Yuzdagi qora nuqtalarni tozalash, poralarni toraytirish va terini tetiklashtirish.',
-      image: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&auto=format&fit=crop&q=80',
-      price: 90000,
-      duration: 45,
-      category: 'SPA & Rang',
+      category: 'Soqol',
     },
   ];
 
@@ -212,61 +224,25 @@ async function main() {
     });
     if (!existing) {
       await prisma.service.create({
-        data: s,
+        data: { ...s, isActive: true },
       });
-      console.log(`Service added: ${s.name}`);
+      console.log(`Craft service added: ${s.name}`);
     } else {
       await prisma.service.update({
         where: { id: existing.id },
-        data: { image: s.image, description: s.description },
-      });
-    }
-  }
-
-  // 5. Seed sample clients and bookings for realistic analytics
-  const clientsData = [
-    { fullName: 'Bobur Mirzayev', phone: '+998 90 987 65 43' },
-    { fullName: 'Davron Ahmedov', phone: '+998 91 234 56 78' },
-    { fullName: 'Sanjar Rahimov', phone: '+998 93 345 67 89' },
-    { fullName: 'Otabek Zokirov', phone: '+998 97 456 78 90' },
-    { fullName: 'Sherzod Qobilov', phone: '+998 99 567 89 01' },
-  ];
-
-  const barbers = await prisma.barber.findMany();
-  const services = await prisma.service.findMany();
-
-  for (const c of clientsData) {
-    let client = await prisma.user.findUnique({
-      where: { phone: c.phone },
-    });
-    if (!client) {
-      client = await prisma.user.create({
-        data: c,
-      });
-    }
-
-    // Create a confirmed or pending booking if user has no bookings
-    const count = await prisma.booking.count({ where: { userId: client.id } });
-    if (count === 0 && barbers.length > 0 && services.length > 0) {
-      const today = new Date().toISOString().split('T')[0];
-      await prisma.booking.create({
         data: {
-          userId: client.id,
-          barberId: barbers[0].id,
-          serviceId: services[0].price > 150000 ? services[0].id : services[3].id,
-          date: today,
-          startTime: '11:00',
-          endTime: '11:45',
-          peopleCount: 1,
-          totalDuration: 45,
-          totalPrice: services[3].price,
-          status: 'CONFIRMED',
+          image: s.image,
+          description: s.description,
+          price: s.price,
+          category: s.category,
+          isActive: true,
         },
       });
+      console.log(`Craft service updated: ${s.name}`);
     }
   }
 
-  console.log('Database seeded successfully!');
+  console.log('Craft Barbershop database seeded successfully!');
 }
 
 main()

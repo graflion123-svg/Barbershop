@@ -16,16 +16,16 @@ export class SettingsController {
         settings = await prisma.shopSettings.create({
           data: {
             id: 'default',
-            shopName: 'THE NOBLE BLADE BARBERSHOP',
-            logo: '/images/logo.png',
-            address: 'Toshkent shahar, Mirobod tumani, Amir Temur shoh ko\'chasi, 42-uy',
-            phone: '+998 90 123 45 67',
-            yandexMapsUrl: 'https://yandex.com/maps/?text=Tashkent+Amir+Temur+42',
-            googleMapsUrl: 'https://maps.google.com/?q=Tashkent',
-            openingHours: 'Har kuni: 09:00 - 21:00',
-            instagramUrl: 'https://instagram.com/nobleblade_barber',
-            telegramUrl: 'https://t.me/nobleblade_uz',
-            description: 'Erkaklar uchun oliy toifadagi barbershop xizmatlari. Zamonaviy qulaylik va mutaxassis ustalar.',
+            shopName: 'Craft Barbershop',
+            logo: '/images/craft/craft-logo.jpg',
+            address: "Toshkent shahar, Shayxontohur tumani, Bunyodkor shoh ko'chasi, 8G",
+            phone: '+998 77 205 99 99',
+            yandexMapsUrl: 'https://yandex.uz/maps/org/craft/155360212237/',
+            googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Craft+Barbershop+Bunyodkor+8G+Tashkent',
+            openingHours: 'Har kuni: 09:00 - 22:00',
+            instagramUrl: 'https://www.instagram.com/craft_barbershop/',
+            telegramUrl: '',
+            description: "Sizning imidjingiz — bizning san'atimiz. Bunyodkor shoh ko'chasi 8G manzilida joylashgan zamonaviy erkaklar barbershopi.",
           },
         });
       }
@@ -66,13 +66,13 @@ export class SettingsController {
       } else {
         settings = await prisma.shopSettings.create({
           data: {
-            shopName: data.shopName || 'THE NOBLE BLADE',
-            logo: data.logo || 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=200&auto=format&fit=crop&q=80',
-            address: data.address || "Toshkent shahar, Mirobod tumani, Amir Temur shoh ko'chasi, 42-uy",
-            phone: data.phone || '+998 90 123 45 67',
-            yandexMapsUrl: data.yandexMapsUrl || 'https://yandex.com/maps',
-            googleMapsUrl: data.googleMapsUrl,
-            openingHours: data.openingHours || '09:00 — 21:00',
+            shopName: data.shopName || 'Craft Barbershop',
+            logo: data.logo || '/images/craft/craft-logo.jpg',
+            address: data.address || "Toshkent shahar, Shayxontohur tumani, Bunyodkor shoh ko'chasi, 8G",
+            phone: data.phone || '+998 77 205 99 99',
+            yandexMapsUrl: data.yandexMapsUrl || 'https://yandex.uz/maps/org/craft/155360212237/',
+            googleMapsUrl: data.googleMapsUrl || 'https://www.google.com/maps/search/?api=1&query=Craft+Barbershop+Bunyodkor+8G+Tashkent',
+            openingHours: data.openingHours || 'Har kuni: 09:00 - 22:00',
             instagramUrl: data.instagramUrl,
             telegramUrl: data.telegramUrl,
             description: data.description,

@@ -146,7 +146,7 @@ export class SmsService {
       },
     });
 
-    const smsText = `Barbershop: Sizning tasdiqlash kodingiz: ${code}`;
+    const smsText = `Craft Barbershop: Sizning tasdiqlash kodingiz: ${code}`;
     const result = await this.sendSms(cleanedPhone, smsText);
 
     return {

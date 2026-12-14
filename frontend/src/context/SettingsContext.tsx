@@ -21,7 +21,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (res.data.success && res.data.settings) {
         setSettings(res.data.settings);
         if (res.data.settings.shopName) {
-          document.title = `${res.data.settings.shopName} | Exclusive Barbershop`;
+          document.title = `${res.data.settings.shopName} | Toshkent — Bunyodkor 8G`;
         }
       }
     } catch (err) {
@@ -41,7 +41,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (res.data.success && res.data.settings) {
         setSettings(res.data.settings);
         if (res.data.settings.shopName) {
-          document.title = `${res.data.settings.shopName} | Exclusive Barbershop`;
+          document.title = `${res.data.settings.shopName} | Toshkent — Bunyodkor 8G`;
         }
         return { success: true, message: "Sozlamalar saqlandi va saytda yangilandi!" };
       }

@@ -38,7 +38,7 @@ export const BookingPage: React.FC = () => {
   });
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<TimeSlot | null>(null);
 
-  const fallbackImg = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80';
+  const fallbackImg = '/images/craft/craft-1.jpg';
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     e.currentTarget.src = fallbackImg;
   };
@@ -829,7 +829,7 @@ export const BookingPage: React.FC = () => {
                             type="tel"
                             required
                             disabled={isPhoneVerified}
-                            placeholder="+998 90 123 45 67"
+                            placeholder="+998 77 205 99 99"
                             value={phone}
                             onChange={(e) => {
                               setPhone(e.target.value);

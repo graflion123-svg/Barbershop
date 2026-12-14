@@ -171,7 +171,7 @@ export const MyBookingsPage: React.FC = () => {
               <form onSubmit={handleManualSearch} className="flex flex-col sm:flex-row gap-3">
                 <input
                   type="tel"
-                  placeholder="+998 90 123 45 67"
+                  placeholder="+998 77 205 99 99"
                   value={phoneQuery}
                   onChange={(e) => setPhoneQuery(e.target.value)}
                   className="flex-1 bg-[#0b0d10] border border-gray-700 text-white px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-gold-500"

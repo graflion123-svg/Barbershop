@@ -2,10 +2,16 @@ import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Home, Scissors, CalendarCheck, Phone, Calendar } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
+import { useLanguage } from '../context/LanguageContext';
+import { CRAFT_INFO } from '../i18n/translations';
 
 export const MobileBottomNav: React.FC = () => {
   const location = useLocation();
   const { customer, openAuthModal } = useAuth();
+  const { settings } = useSettings();
+  const { t } = useLanguage();
+  const phoneHref = `tel:${(settings?.phone || CRAFT_INFO.phoneDisplay).replace(/\s+/g, '')}`;
 
   // Hide mobile bottom nav on admin routes
   if (location.pathname.startsWith('/admin')) {
@@ -25,7 +31,7 @@ export const MobileBottomNav: React.FC = () => {
           }
         >
           <Home className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] tracking-tight">Asosiy</span>
+          <span className="text-[10px] tracking-tight">{t.nav.homeShort}</span>
         </NavLink>
 
         {/* 2. Services */}
@@ -38,7 +44,7 @@ export const MobileBottomNav: React.FC = () => {
           }
         >
           <Scissors className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] tracking-tight">Xizmatlar</span>
+          <span className="text-[10px] tracking-tight">{t.nav.services}</span>
         </NavLink>
 
         {/* 3. CENTER HIGHLIGHTED CTA: Book Now */}
@@ -49,7 +55,7 @@ export const MobileBottomNav: React.FC = () => {
           <div className="w-13 h-13 rounded-full bg-gradient-to-tr from-gold-500 to-gold-400 p-3 shadow-lg shadow-gold-500/30 text-black border-2 border-[#0a0c10] group-hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
             <Calendar className="w-6 h-6" />
           </div>
-          <span className="text-[10px] font-bold text-gold-400 mt-0.5">Bron</span>
+          <span className="text-[10px] font-bold text-gold-400 mt-0.5">{t.nav.bookShort}</span>
         </NavLink>
 
         {/* 4. My Bookings / Cabinet */}
@@ -62,16 +68,16 @@ export const MobileBottomNav: React.FC = () => {
           }
         >
           <CalendarCheck className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] tracking-tight">Kabinet</span>
+          <span className="text-[10px] tracking-tight">{t.nav.cabinet}</span>
         </NavLink>
 
         {/* 5. Direct Phone Call */}
         <a
-          href="tel:+998901234567"
+          href={phoneHref}
           className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-gray-400 hover:text-gold-400 transition-all"
         >
           <Phone className="w-5 h-5 mb-0.5" />
-          <span className="text-[10px] tracking-tight">Qo'ng'iroq</span>
+          <span className="text-[10px] tracking-tight">{t.nav.call}</span>
         </a>
       </div>
     </nav>

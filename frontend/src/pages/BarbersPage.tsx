@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { Award, Clock, ArrowRight, Sparkles, CheckCircle } from 'lucide-react';
 import { api } from '../api/client';
 import { Barber } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 export const BarbersPage: React.FC = () => {
   const [barbers, setBarbers] = useState<Barber[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useLanguage();
 
-  const fallbackImg = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=80';
+  const fallbackImg = '/images/craft/barber-placeholder.svg';
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     e.currentTarget.src = fallbackImg;
   };
@@ -32,14 +34,14 @@ export const BarbersPage: React.FC = () => {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gold-500/10 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Mutaxassislarimiz</span>
+            <span>{t.barbers.tag}</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            BIZNING BARBERLAR
+            {t.barbers.title}
           </h1>
           <div className="w-16 h-0.5 bg-gold-500 mx-auto mt-3 mb-4" />
           <p className="text-sm text-gray-400">
-            Har bir barberimiz xalqaro standartlar bo'yicha tayyorgarlikdan o'tgan va mijozning istaklarini mukammal amalga oshiradi.
+            {t.barbers.pageSubtitle}
           </p>
         </div>
 
@@ -80,7 +82,7 @@ export const BarbersPage: React.FC = () => {
                     {barber.schedules && barber.schedules.length > 0 && (
                       <div className="pt-4 border-t border-white/5">
                         <span className="text-[11px] text-gray-500 uppercase block font-medium mb-2">
-                          Haftalik Ish Rejimi:
+                          {t.barbers.scheduleLabel}
                         </span>
                         <div className="flex items-center gap-1">
                           {barber.schedules.map((s) => (
@@ -107,7 +109,7 @@ export const BarbersPage: React.FC = () => {
                     to={`/book?barberId=${barber.id}`}
                     className="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-black hover:bg-gold-400 transition-colors flex items-center justify-center gap-2 shadow-md shadow-gold-500/20"
                   >
-                    <span>Ushbu Barberga Yozilish</span>
+                    <span>{t.barbers.bookBarberBtn}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

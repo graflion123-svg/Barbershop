@@ -70,7 +70,7 @@ export class BookingController {
       });
 
       // Send immediate confirmation SMS to customer
-      const confirmText = `Barbershop: Hurmatli ${data.fullName}, qabulingiz muvaffaqiyatli band qilindi! Sana: ${booking.date}, Soat: ${booking.startTime}. Sartarosh: ${booking.barber.fullName}. Qabuldan 1 soat oldin eslatma yuboramiz.`;
+      const confirmText = `Craft Barbershop: Hurmatli ${data.fullName}, qabulingiz muvaffaqiyatli band qilindi! Sana: ${booking.date}, Soat: ${booking.startTime}. Sartarosh: ${booking.barber.fullName}. Qabuldan 1 soat oldin eslatma yuboramiz.`;
       SmsService.sendSms(data.phone, confirmText).catch((e) =>
         console.error('Confirmation SMS error:', e)
       );

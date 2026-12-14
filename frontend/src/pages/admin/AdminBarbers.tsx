@@ -271,7 +271,7 @@ export const AdminBarbers: React.FC = () => {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Sardor Alimov"
+                  placeholder="Javlon"
                   className="w-full bg-[#0b0d10] border border-gray-700 text-white px-3 py-2.5 rounded-xl text-xs focus:outline-none focus:border-gold-500"
                 />
               </div>
@@ -286,7 +286,7 @@ export const AdminBarbers: React.FC = () => {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+998 90 123 45 67"
+                    placeholder="+998 77 205 99 99"
                     className="w-full bg-[#0b0d10] border border-gray-700 text-white px-3 py-2.5 rounded-xl text-xs focus:outline-none focus:border-gold-500"
                   />
                 </div>

@@ -139,7 +139,7 @@ export const AdminSettings: React.FC = () => {
                 required
                 value={settings.shopName || ''}
                 onChange={(e) => handleChange('shopName', e.target.value)}
-                placeholder="THE NOBLE BLADE"
+                placeholder="Craft Barbershop"
                 className="w-full bg-[#0b0d10] border border-gray-700 text-white px-3 py-2.5 rounded-xl text-xs focus:outline-none focus:border-gold-500"
               />
             </div>
@@ -153,7 +153,7 @@ export const AdminSettings: React.FC = () => {
                 required
                 value={settings.phone || ''}
                 onChange={(e) => handleChange('phone', e.target.value)}
-                placeholder="+998 90 123 45 67"
+                placeholder="+998 77 205 99 99"
                 className="w-full bg-[#0b0d10] border border-gray-700 text-white px-3 py-2.5 rounded-xl text-xs focus:outline-none focus:border-gold-500"
               />
             </div>
@@ -238,7 +238,7 @@ export const AdminSettings: React.FC = () => {
               required
               value={settings.address || ''}
               onChange={(e) => handleChange('address', e.target.value)}
-              placeholder="Toshkent shahar, Mirobod tumani..."
+              placeholder="Toshkent shahar, Shayxontohur tumani, Bunyodkor shoh ko'chasi, 8G"
               className="w-full bg-[#0b0d10] border border-gray-700 text-white px-3 py-2.5 rounded-xl text-xs focus:outline-none focus:border-gold-500"
             />
           </div>

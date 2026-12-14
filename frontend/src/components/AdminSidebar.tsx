@@ -64,7 +64,7 @@ export const AdminSidebar: React.FC<{ isOpen?: boolean; onClose?: () => void }> 
                 ADMIN PANEL
               </span>
               <span className="text-[10px] uppercase tracking-widest text-gold-500/80 font-semibold block truncate max-w-[130px]">
-                {settings?.shopName || 'The Noble Blade'}
+                {settings?.shopName || 'Craft Barbershop'}
               </span>
             </div>
           </div>
